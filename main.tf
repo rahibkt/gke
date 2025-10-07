@@ -52,5 +52,19 @@ module "networks" {
 }
 
 
+module "gke" {
+  source = "./modules/gke"
+
+  cluster_name           = "gke-test-cluster"
+  region                 = "asia-south1-a"
+  network                = module.networks.network_name
+  subnetwork             = element(module.networks.subnet_ids, 0)
+  node_machine_type      = "e2-medium"
+  node_count             = 1
+  enable_private_nodes    = false
+  enable_private_endpoint = false
+  node_disk_size_gb       = 20
+}
+
 
 
