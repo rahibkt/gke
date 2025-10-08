@@ -13,7 +13,7 @@ terraform {
     }
     helm = {
       source  = "hashicorp/helm"
-      version = "~> 2.8"
+      version = "~> 2.16"
     }
   }
 }
@@ -64,6 +64,34 @@ module "gke" {
   enable_private_nodes    = false
   enable_private_endpoint = false
   node_disk_size_gb       = 20
+}
+
+
+
+provider "helm" {
+  alias = "gke"
+
+  kubernetes {
+    host                   = module.gke.endpoint
+    cluster_ca_certificate = base64decode(module.gke.cluster_ca_certificate)
+    token                  = data.google_client_config.default.access_token
+  }
+}
+data "google_client_config" "default" {}
+
+module "prometheus" {
+  source       = "./modules/helm-charts"
+  release_name = "prometheus"
+  repository   = "https://prometheus-community.github.io/helm-charts"
+  chart        = "prometheus"
+  chart_version     = "27.23.0"
+  namespace    = "monitoring"
+  create_namespace = true
+  values_file  = "./prometheus-values.yaml"
+
+  providers = {
+    helm = helm.gke
+  }
 }
 
 

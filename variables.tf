@@ -19,3 +19,4 @@ variable "gcs_bucket_name" {
   description = "GCS bucket name for storing Terraform state"
   type        = string
 }
+

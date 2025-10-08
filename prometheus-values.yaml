@@ -1,0 +1,11 @@
+server:
+  persistentVolume:
+    enabled: true
+    size: 5Gi
+  retention: "30d"
+  global:
+    scrape_interval: 20s  
+alertmanager:
+  enabled: false
+prometheus-pushgateway:
+  enabled: false 
